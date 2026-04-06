@@ -23,7 +23,7 @@ export default function DashboardPage() {
   const events = mockDashboardEvents
 
   return (
-    <div className="px-6 pt-4 pb-8">
+    <div className="px-6 md:px-10 pt-6 pb-10">
       {/* Header */}
       <motion.div
         initial={{ opacity: 0, y: 12 }}
@@ -56,6 +56,27 @@ export default function DashboardPage() {
         </button>
       </motion.div>
 
+      {/* Stats row — desktop only */}
+      <div className="hidden md:grid grid-cols-3 gap-4 mb-6">
+        {[
+          { label: 'Invitaciones activas', value: events.filter(e => e.status === 'active').length, icon: '✉️' },
+          { label: 'Total invitados', value: events.reduce((s, e) => s + e.guestCount, 0), icon: '👥' },
+          { label: 'Confirmaciones', value: events.reduce((s, e) => s + e.confirmedCount, 0), icon: '✅' },
+        ].map(({ label, value, icon }) => (
+          <div
+            key={label}
+            className="p-5 rounded-2xl flex items-center gap-4"
+            style={{ background: 'var(--color-ivory)', border: '1px solid var(--color-gold-light)' }}
+          >
+            <span className="text-2xl">{icon}</span>
+            <div>
+              <p className="text-2xl font-bold" style={{ fontFamily: 'var(--font-display)', color: 'var(--color-charcoal)' }}>{value}</p>
+              <p className="text-xs" style={{ color: 'var(--color-warm-gray)' }}>{label}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
       {events.length === 0 ? (
         <motion.div
           initial={{ opacity: 0 }}
@@ -84,7 +105,7 @@ export default function DashboardPage() {
           </button>
         </motion.div>
       ) : (
-        <div className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {events.map((event, i) => {
             const status = statusConfig[event.status] || statusConfig.draft
             const pkg = PACKAGE_DATA[event.packageId]

@@ -14,20 +14,25 @@ export default function PricingCards() {
   ]
 
   return (
-    <section className="px-6 py-12">
-      <div className="text-center mb-8">
+    <section className="px-6 md:px-12 lg:px-16 py-12 md:py-16">
+      <div className="text-center mb-10">
         <h2
-          className="text-3xl mb-2"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-charcoal)' }}
+          className="mb-2"
+          style={{
+            fontFamily: 'var(--font-display)',
+            color: 'var(--color-charcoal)',
+            fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+          }}
         >
           Elige tu paquete
         </h2>
-        <p className="text-sm" style={{ color: 'var(--color-warm-gray)' }}>
+        <p style={{ color: 'var(--color-warm-gray)' }}>
           Desde lo esencial hasta lo espectacular
         </p>
       </div>
 
-      <div className="space-y-4">
+      {/* Mobile: vertical stack | Desktop: 3 columns */}
+      <div className="flex flex-col md:flex-row md:items-stretch gap-5 max-w-4xl mx-auto">
         {packages.map((pkg, i) => {
           const isPopular = pkg.id === PACKAGES.PASS
 
@@ -38,7 +43,7 @@ export default function PricingCards() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: i * 0.1, duration: 0.5 }}
-              className="relative rounded-3xl p-6 overflow-hidden"
+              className="relative rounded-3xl p-6 overflow-hidden flex flex-col flex-1"
               style={{
                 background: isPopular
                   ? 'linear-gradient(145deg, var(--color-charcoal), #3d3d3d)'
@@ -47,6 +52,7 @@ export default function PricingCards() {
                   ? '1px solid rgba(200,169,110,0.4)'
                   : '1px solid var(--color-gold-light)',
                 boxShadow: isPopular ? 'var(--shadow-elevated)' : 'var(--shadow-card)',
+                transform: isPopular ? 'scale(1.03)' : 'scale(1)',
               }}
             >
               {isPopular && (
@@ -59,19 +65,16 @@ export default function PricingCards() {
                 </div>
               )}
 
-              {/* Gold corner glow for popular */}
               {isPopular && (
                 <div
                   className="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none"
-                  style={{
-                    background: 'radial-gradient(circle at 100% 0, var(--color-gold) 0%, transparent 60%)',
-                  }}
+                  style={{ background: 'radial-gradient(circle at 100% 0, var(--color-gold) 0%, transparent 60%)' }}
                 />
               )}
 
-              <div className="mb-4">
+              <div className="mb-5">
                 <h3
-                  className="text-xl font-semibold mb-1"
+                  className="text-xl font-semibold mb-2"
                   style={{
                     fontFamily: 'var(--font-display)',
                     color: isPopular ? '#FAF7F2' : 'var(--color-charcoal)',
@@ -89,20 +92,17 @@ export default function PricingCards() {
                   >
                     {formatCurrency(pkg.price)}
                   </span>
-                  <span
-                    className="text-sm"
-                    style={{ color: isPopular ? 'rgba(250,247,242,0.6)' : 'var(--color-warm-gray)' }}
-                  >
+                  <span className="text-sm" style={{ color: isPopular ? 'rgba(250,247,242,0.5)' : 'var(--color-warm-gray)' }}>
                     MXN
                   </span>
                 </div>
               </div>
 
-              <ul className="space-y-2 mb-6">
+              <ul className="space-y-2.5 mb-6 flex-1">
                 {pkg.features.map((feature) => (
                   <li key={feature} className="flex items-start gap-2 text-sm">
                     <Check
-                      size={15}
+                      size={14}
                       className="flex-shrink-0 mt-0.5"
                       style={{ color: isPopular ? 'var(--color-gold)' : 'var(--color-sage)' }}
                     />
@@ -115,7 +115,7 @@ export default function PricingCards() {
 
               <button
                 onClick={() => navigate('/evento')}
-                className="w-full py-3.5 rounded-2xl text-sm font-semibold transition-all active:scale-95"
+                className="w-full py-3.5 rounded-2xl text-sm font-semibold transition-all active:scale-95 mt-auto"
                 style={{
                   background: isPopular
                     ? 'linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-dark) 100%)'

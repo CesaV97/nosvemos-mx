@@ -23,35 +23,40 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="px-6 py-12">
-      <div className="text-center mb-8">
+    <section className="px-6 md:px-12 lg:px-16 py-12 md:py-16">
+      <div className="text-center mb-10">
         <h2
-          className="text-3xl mb-2"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-charcoal)' }}
+          className="mb-2"
+          style={{
+            fontFamily: 'var(--font-display)',
+            color: 'var(--color-charcoal)',
+            fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+          }}
         >
           ¿Cómo funciona?
         </h2>
-        <p className="text-sm" style={{ color: 'var(--color-warm-gray)' }}>
+        <p style={{ color: 'var(--color-warm-gray)' }}>
           Listo en minutos, lindo para siempre
         </p>
       </div>
 
-      {/* Wave divider top */}
-      <div className="mb-6">
-        <svg viewBox="0 0 400 30" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full">
-          <path d="M0 15 Q100 0 200 15 Q300 30 400 15" stroke="var(--color-gold-light)" strokeWidth="1.5" fill="none"/>
+      {/* Wave divider */}
+      <div className="mb-8">
+        <svg viewBox="0 0 400 20" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full max-w-md mx-auto">
+          <path d="M0 10 Q100 0 200 10 Q300 20 400 10" stroke="var(--color-gold-light)" strokeWidth="1.5" fill="none"/>
         </svg>
       </div>
 
-      <div className="space-y-4">
+      {/* Mobile: vertical stack | Desktop: 3 columns */}
+      <div className="flex flex-col md:flex-row md:gap-6 gap-4 max-w-3xl mx-auto">
         {steps.map((step, i) => (
           <motion.div
             key={step.number}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="flex items-start gap-4 p-4 rounded-2xl"
+            className="flex md:flex-col items-start md:items-center gap-4 p-5 rounded-2xl flex-1"
             style={{
               background: 'var(--color-ivory)',
               border: '1px solid var(--color-gold-light)',
@@ -59,23 +64,17 @@ export default function HowItWorks() {
             }}
           >
             <div
-              className="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center text-lg"
+              className="flex-shrink-0 w-12 h-12 rounded-xl flex items-center justify-center text-xl"
               style={{ background: 'rgba(200,169,110,0.12)' }}
             >
               {step.icon}
             </div>
-            <div className="flex-1">
-              <div className="flex items-center gap-2 mb-1">
-                <span
-                  className="text-xs font-semibold tracking-widest"
-                  style={{ color: 'var(--color-gold)', fontFamily: 'var(--font-body)' }}
-                >
+            <div className="flex-1 md:text-center">
+              <div className="flex items-center gap-2 mb-1 md:justify-center">
+                <span className="text-xs font-bold tracking-widest" style={{ color: 'var(--color-gold)' }}>
                   {step.number}
                 </span>
-                <h3
-                  className="text-base font-semibold"
-                  style={{ color: 'var(--color-charcoal)', fontFamily: 'var(--font-body)' }}
-                >
+                <h3 className="text-sm font-semibold" style={{ color: 'var(--color-charcoal)' }}>
                   {step.title}
                 </h3>
               </div>

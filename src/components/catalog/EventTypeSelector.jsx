@@ -9,27 +9,24 @@ const eventTypes = [
     label: 'Boda',
     emoji: '💍',
     description: 'Celebra el amor más grande con una invitación que emocione',
-    gradient: 'linear-gradient(135deg, #FDF6EC 0%, #F5ECD7 100%)',
     accent: '#C8A96E',
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=600&h=400&fit=crop',
   },
   {
     id: EVENT_TYPES.QUINCE,
     label: 'Quinceaños',
     emoji: '👑',
     description: 'El día más especial de su vida merece la invitación perfecta',
-    gradient: 'linear-gradient(135deg, #FDF6EC 0%, #F5E8F5 100%)',
     accent: '#D4A0A0',
-    image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=600&h=400&fit=crop',
   },
   {
     id: EVENT_TYPES.CUMPLE,
     label: 'Cumpleaños / Evento',
     emoji: '🎉',
     description: 'Para fiestas, eventos corporativos y toda celebración especial',
-    gradient: 'linear-gradient(135deg, #FDF6EC 0%, #EDF5EC 100%)',
     accent: '#A8B5A0',
-    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=400&h=300&fit=crop',
+    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&h=400&fit=crop',
   },
 ]
 
@@ -43,25 +40,30 @@ export default function EventTypeSelector() {
   }
 
   return (
-    <section className="px-6 pt-4 pb-8">
+    <section className="px-6 md:px-10 pt-6 pb-10">
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="mb-6"
+        className="mb-8"
       >
         <h1
-          className="text-3xl mb-2"
-          style={{ fontFamily: 'var(--font-display)', color: 'var(--color-charcoal)' }}
+          className="mb-2"
+          style={{
+            fontFamily: 'var(--font-display)',
+            color: 'var(--color-charcoal)',
+            fontSize: 'clamp(1.75rem, 3vw, 2.5rem)',
+          }}
         >
           ¿Qué celebramos?
         </h1>
-        <p className="text-sm" style={{ color: 'var(--color-warm-gray)' }}>
-          Elige el tipo de evento para ver los templates
+        <p style={{ color: 'var(--color-warm-gray)' }}>
+          Elige el tipo de evento para ver los templates disponibles
         </p>
       </motion.div>
 
-      <div className="space-y-4">
+      {/* Mobile: vertical | Desktop: 3 columns */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {eventTypes.map((type, i) => (
           <motion.button
             key={type.id}
@@ -69,23 +71,23 @@ export default function EventTypeSelector() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
             onClick={() => handleSelect(type.id)}
-            className="w-full text-left rounded-3xl overflow-hidden transition-all active:scale-98"
+            className="text-left rounded-3xl overflow-hidden transition-all active:scale-98 hover:shadow-lg"
             style={{
-              background: type.gradient,
+              background: 'var(--color-ivory)',
               border: '1px solid var(--color-gold-light)',
               boxShadow: 'var(--shadow-card)',
             }}
           >
-            {/* Image header */}
-            <div className="relative h-32 overflow-hidden">
+            {/* Image */}
+            <div className="relative h-40 md:h-48 overflow-hidden">
               <img
                 src={type.image}
                 alt={type.label}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
               />
               <div
                 className="absolute inset-0"
-                style={{ background: 'linear-gradient(to bottom, transparent 30%, rgba(253,246,236,0.95) 100%)' }}
+                style={{ background: 'linear-gradient(to bottom, transparent 40%, rgba(250,247,242,0.97) 100%)' }}
               />
               <span className="absolute top-3 left-3 text-2xl">{type.emoji}</span>
             </div>
@@ -98,15 +100,15 @@ export default function EventTypeSelector() {
               >
                 {type.label}
               </h3>
-              <p className="text-sm" style={{ color: 'var(--color-warm-gray)' }}>
+              <p className="text-sm mb-3" style={{ color: 'var(--color-warm-gray)' }}>
                 {type.description}
               </p>
-              <div
-                className="inline-flex items-center gap-1 mt-3 text-xs font-semibold"
+              <span
+                className="text-xs font-semibold"
                 style={{ color: type.accent }}
               >
                 Ver templates →
-              </div>
+              </span>
             </div>
           </motion.button>
         ))}
